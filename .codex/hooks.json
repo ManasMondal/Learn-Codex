@@ -1,0 +1,18 @@
+{
+  "description": "Minimal project-local Codex hook example. This hook only adds fixed, non-secret workspace context at session start.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .codex/hooks/session_start.py",
+            "timeout": 5,
+            "statusMessage": "Loading project context"
+          }
+        ]
+      }
+    ]
+  }
+}

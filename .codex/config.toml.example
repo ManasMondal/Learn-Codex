@@ -1,0 +1,9 @@
+# Example project-scoped Codex configuration (not automatically loaded).
+# Keep this file as a reference. Copy/adapt to .codex/config.toml only after
+# selecting and reviewing an approved MCP server for this repository.
+#
+# [mcp_servers.example]
+# command = "replace-with-local-server-command"
+# args = ["replace-with-server-arguments"]
+# enabled = true
+# default_tools_approval_mode = "prompt"

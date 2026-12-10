@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "foundry-multi-agent"
+version = "0.1.0"
+description = "A staged Python multi-agent application for Microsoft Agent Framework and Azure AI Foundry."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Your team" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Install when beginning the Azure AI Foundry integration.
+foundry = [
+  "agent-framework",
+  "agent-framework-azure-ai",
+  "azure-identity",
+]
+
+dev = []
+
+[project.scripts]
+foundry-multi-agent = "foundry_multi_agent.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foundry_multi_agent"]

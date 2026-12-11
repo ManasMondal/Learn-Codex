@@ -59,25 +59,26 @@ separate application-level authentication and authorization.
 
 ## GitHub MCP (project-level configuration)
 
-`.codex/config.toml` configures the official GitHub remote MCP server for this
-repository. The file contains only the endpoint, environment-variable name,
-and non-secret restrictions:
+`.codex/config.toml` enables the GitHub `repos` toolset for this repository:
+read tools are available, and write tools are exposed with Codex's approval
+mode set to `writes`, so write calls require approval. The server is not in
+read-only mode. The configuration is project-scoped; Codex loads it only when
+the workspace is trusted.
 
-- Read-only mode is enabled at the server.
-- Toolsets are limited to repositories, issues, and pull requests.
-- The credential value is not stored in this repository.
+The PAT value is not stored in the repository. To create `Learning-Codex` and
+push this local commit, `GITHUB_PAT_TOKEN` must be a fine-grained token with:
 
-Each developer must create a fine-grained GitHub token limited to the
-repositories and read permissions they need, set it locally as the environment
-variable `GITHUB_PAT_TOKEN`, and restart Codex. Do not commit or paste the token
-into chat, source files, `.env`, or this config. Codex may ask you to trust the
-project configuration before loading it.
+- Repository creation: **write**
+- Contents: **write**
+- Access to the target repository/account as required by GitHub
 
-Inspect the project config with `Get-Content .codex/config.toml`. The command
-`codex mcp list` reports user-level servers; GitHub should no longer appear
-there. After
-setting the environment variable, reopen this trusted workspace and verify
-the GitHub tools are available. Then test with a harmless read-only lookup in
-a repository your token can access. A config entry alone does not prove that
-authentication works.
+GitHub's fine-grained token permissions distinguish repository creation from
+repository contents writes. If the repo does not exist yet, use a short expiry
+and the narrowest repository access GitHub permits for the creation step; then
+reduce or revoke the token after publishing. Never paste the token into chat or
+commit it to `.env` or project config.
 
+After updating the PAT in the local `GITHUB_PAT_TOKEN` environment variable,
+fully restart Codex and reopen this trusted workspace. Use GitHub MCP for the
+read/write operation; inspect the tool request and approve only the intended
+repository creation/push actions.

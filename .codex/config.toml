@@ -1,6 +1,7 @@
-# GitHub MCP for this repository. The token value is supplied by each developer
-# through their local environment; never put credentials in this file.
+# GitHub MCP for this repository. Store the PAT in the developer's local
+# environment, never in this file.
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 bearer_token_env_var = "GITHUB_PAT_TOKEN"
-http_headers = { "X-MCP-Readonly" = "true", "X-MCP-Toolsets" = "repos,issues,pull_requests" }
+http_headers = { "X-MCP-Readonly" = "false", "X-MCP-Toolsets" = "repos" }
+default_tools_approval_mode = "writes"

@@ -33,7 +33,7 @@ AGENTS.md           # Concise repository instructions for coding agents
 docs/agent-context.md # Expanded project context and lifecycle
 .agents/skills/     # Project-specific reusable Codex workflows
 .codex/hooks.json   # Project-local, read-only session-start context hook
-.codex/config.toml  # Project-scoped, read-only GitHub MCP settings
+.codex/config.toml  # Project-scoped GitHub MCP (writes require approval)
 .codex/hooks/       # Session-start hook script
 .codex/             # Codex hook and MCP guidance
 .env.example        # Azure Foundry environment-variable contract
@@ -47,9 +47,9 @@ docs/agent-context.md # Expanded project context and lifecycle
   adding one focused Microsoft Agent Framework agent.
 - `.codex/hooks.json` registers a read-only session-start context hook. Review
   and trust the hook from Codex's hook review UI/command before it runs.
-- `.codex/config.toml` adds project-scoped GitHub MCP in read-only mode;
-  see `docs/mcp.md` for local token setup. Codex MCP is separate from runtime
-  agent tools built with Microsoft Agent Framework.
+- `.codex/config.toml` adds project-scoped GitHub MCP for repositories; reads
+  are available, writes require approval. See `docs/mcp.md` for token setup.
+  Codex MCP is separate from runtime agent tools built with Agent Framework.
 
 ## Prerequisites
 
@@ -87,5 +87,6 @@ chosen Azure authentication approach. Prefer Microsoft Entra ID with
 The first implementation task should be: **build one focused agent locally,
 with a single input/output contract and unit tests, before adding a coordinator
 or other agents.**
+
 
 
